@@ -1,0 +1,72 @@
+
+<div class="min-h-screen bg-gray-900 text-gray-200 flex flex-col items-center p-4 sm:p-6 md:p-8">
+  <div class="w-full max-w-4xl mx-auto">
+    
+    <!-- Header -->
+    <header class="text-center mb-8">
+      <div class="flex items-center justify-center gap-4 mb-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">AI Search Co-founder</h1>
+      </div>
+      <p class="text-lg text-gray-400">Describe your search project idea, and get a complete system design in seconds.</p>
+    </header>
+
+    <!-- Input Section -->
+    <main class="w-full">
+      <div class="bg-gray-800/50 rounded-lg p-6 shadow-2xl border border-gray-700">
+        <label for="idea-input" class="block text-sm font-medium text-gray-300 mb-2">Your Idea</label>
+        <textarea 
+          id="idea-input"
+          [value]="userInput()"
+          (input)="onUserInput($event)"
+          rows="6" 
+          class="w-full p-4 bg-gray-900 border border-gray-600 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 text-gray-200 placeholder-gray-500"
+          placeholder="e.g., A real-time image search engine for interior design inspiration..."></textarea>
+        
+        <div class="mt-4 flex justify-end">
+          <button 
+            (click)="generateDesign()"
+            [disabled]="isLoading() || !userInput().trim()"
+            class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-indigo-500 disabled:bg-indigo-900/50 disabled:text-gray-400 disabled:cursor-not-allowed transition-colors duration-200">
+            @if (isLoading()) {
+              <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              <span>Generating...</span>
+            } @else {
+              <span>Generate System Design</span>
+            }
+          </button>
+        </div>
+      </div>
+
+      <!-- Output Section -->
+      <div class="mt-8">
+        @if (isLoading()) {
+          <div class="text-center p-8 bg-gray-800/50 rounded-lg border border-gray-700">
+            <p class="text-gray-400">Architecting your idea... please wait.</p>
+          </div>
+        }
+
+        @if (error()) {
+          <div class="bg-red-900/50 border border-red-700 text-red-300 px-4 py-3 rounded-lg relative" role="alert">
+            <strong class="font-bold">Error: </strong>
+            <span class="block sm:inline">{{ error() }}</span>
+          </div>
+        }
+
+        @if (systemDesign()) {
+          <div class="bg-white text-gray-800 rounded-lg shadow-lg p-6 border border-gray-200">
+            <h2 class="text-2xl font-bold mb-4 text-gray-900">Generated System Design</h2>
+            <pre class="whitespace-pre-wrap font-mono text-sm leading-relaxed overflow-x-auto">{{ systemDesign() }}</pre>
+          </div>
+        }
+      </div>
+    </main>
+
+  </div>
+</div>
